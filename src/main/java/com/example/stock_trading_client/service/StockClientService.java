@@ -5,6 +5,7 @@ import com.example.gprc.StockOrder;
 import com.example.gprc.StockRequest;
 import com.example.gprc.StockResponse;
 import com.example.gprc.StockTradingServiceGrpc;
+import com.example.gprc.TradeStatus;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import io.grpc.stub.StreamObserver;
@@ -119,5 +120,37 @@ public class StockClientService {
         }
     }
 
+    public void startLiveTrading() throws InterruptedException {
+        StreamObserver<StockOrder> requestObserver = stub.liveTrading(new StreamObserver<TradeStatus>() {
+            @Override
+            public void onNext(TradeStatus tradeStatus) {
+                System.out.println("server response : " + tradeStatus);
+            }
+
+            @Override
+            public void onError(Throwable throwable) {
+                System.out.println("error : " + throwable.getMessage());
+            }
+
+            @Override
+            public void onCompleted() {
+                System.out.println("stream completed. ");
+
+            }
+        });
+
+        for (int i=1; i<=10; i++){
+            StockOrder stockOrder = StockOrder.newBuilder()
+                    .setOrderId("ORDER-" + i)
+                            .setStockSymbol("APPL")
+                            .setQuantity(i + 10)
+                            .setPrice(i + 10)
+                            .setOrderType("BUY")
+                            .build();
+            requestObserver.onNext(stockOrder);
+            Thread.sleep(500);
+        }
+        requestObserver.onCompleted();
+    }
 
 }

@@ -26,7 +26,10 @@ public class StockTradingClientApplication implements CommandLineRunner {
 //		stockClientService.subscribeStockPrice("Tesla");
 //		Thread.sleep(10000);
 
-		stockClientService.placeBulkOrders();
+//		stockClientService.placeBulkOrders();
+//		Thread.sleep(10000);
+
+		stockClientService.startLiveTrading();
 		Thread.sleep(10000);
 	}
 }
