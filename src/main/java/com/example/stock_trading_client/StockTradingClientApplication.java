@@ -23,7 +23,10 @@ public class StockTradingClientApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 	//	System.out.println("GRPC client response:::: " + stockClientService.getStockPrice("AMZN")); // FOR UNARY
 
-		stockClientService.subscribeStockPrice("Tesla");
+//		stockClientService.subscribeStockPrice("Tesla");
+//		Thread.sleep(10000);
+
+		stockClientService.placeBulkOrders();
 		Thread.sleep(10000);
 	}
 }
